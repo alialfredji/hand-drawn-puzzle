@@ -1,0 +1,198 @@
+.app-container {
+  max-width: 1024px;
+  margin: 0 auto;
+  padding: 1rem;
+  min-height: 100vh;
+}
+
+/* Selector */
+.title {
+  font-size: 3rem;
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+.subtitle {
+  text-align: center;
+  margin-bottom: 2rem;
+  opacity: 0.8;
+}
+.puzzle-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+.puzzle-card-wrap {
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.puzzle-card-wrap:hover {
+  transform: translateY(-4px);
+}
+.puzzle-card {
+  height: 100%;
+}
+.puzzle-card.completed {
+  background-color: #f0f7f0;
+}
+.card-content {
+  padding: 1rem;
+  position: relative;
+}
+.meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1rem;
+}
+.done-mark {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  color: #4caf50;
+  font-weight: bold;
+}
+
+/* Controls */
+.game-controls {
+  margin-bottom: 2rem;
+}
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+.stats {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: space-between;
+}
+.mode-toggle, .tools {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* Board */
+.board-container {
+  display: flex;
+  justify-content: center;
+  overflow-x: auto;
+  padding-bottom: 2rem;
+}
+
+.nonogram-board {
+  display: grid;
+  grid-template-columns: auto auto;
+  grid-template-rows: auto auto;
+  gap: 2px;
+  background-color: var(--grid-border);
+  padding: 4px;
+  border-radius: 8px;
+  border: 2px solid var(--text-color);
+  touch-action: none;
+}
+
+.empty-corner {
+  background-color: var(--bg-color);
+}
+
+.col-clues {
+  display: grid;
+  background-color: var(--bg-color);
+}
+.row-clues {
+  display: grid;
+  background-color: var(--bg-color);
+}
+
+.clue-group {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(0.9rem, 2.5vw, 1.25rem);
+  font-weight: 600;
+}
+.col-group {
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-bottom: 4px;
+}
+.row-group {
+  justify-content: flex-end;
+  padding-right: 8px;
+  gap: 6px;
+}
+
+.grid-cells {
+  display: grid;
+  background-color: var(--grid-border);
+  gap: 1px;
+}
+
+.cell {
+  background-color: #fff;
+  width: clamp(28px, 8vw, 44px);
+  height: clamp(28px, 8vw, 44px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.cell:nth-child(5n) {
+  border-right: 1px solid var(--text-color);
+}
+/* This requires a bit more complex logic for grouping but 1px gap works mostly */
+
+.cell.filled {
+  background-color: var(--cell-filled);
+}
+.cell.marked {
+  background-color: #fff;
+}
+.mark-x {
+  color: var(--cell-marked);
+  font-size: clamp(1rem, 4vw, 1.5rem);
+  font-family: sans-serif;
+  pointer-events: none;
+}
+
+/* Win overlay */
+.win-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(253, 248, 240, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+.win-card {
+  text-align: center;
+  padding: 2rem;
+  max-width: 90vw;
+  width: 400px;
+}
+.win-card h2 {
+  font-size: 3rem;
+  margin-top: 0;
+  color: var(--accent-color);
+}
+.win-stats {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  margin: 1.5rem 0;
+}
+.win-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}

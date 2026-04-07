@@ -1,0 +1,30 @@
+:root {
+  --bg-color: #fdf8f0;
+  --text-color: #1a1a1a;
+  --accent-color: #4a90d9;
+  --cell-filled: #2c2c2c;
+  --cell-marked: #e05c5c;
+  --cell-hint: #6db36d;
+  --grid-border: #c8b89a;
+  --font-heading: 'Caveat', cursive;
+  --font-body: system-ui, -apple-system, sans-serif;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: var(--font-body);
+  scroll-behavior: smooth;
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+h1, h2, h3, .clue-group {
+  font-family: var(--font-heading);
+}
